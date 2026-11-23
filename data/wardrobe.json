@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-20",
+ "updated": "2026-11-24",
  "occasions": [
   "Everyday",
   "Lunch out",
@@ -14256,6 +14256,26 @@
    "pattern": "solid",
    "fabric": "denim",
    "shape": "mini"
+  },
+  {
+   "id": "orange-broderie-shirt",
+   "name": "Orange broderie long-sleeve shirt",
+   "category": "tops",
+   "colours": [
+    "tomato orange"
+   ],
+   "pattern": "broderie anglaise, diamond eyelet motifs",
+   "fabric": "cotton, probably",
+   "seasons": [
+    "Spring",
+    "Summer",
+    "Autumn"
+   ],
+   "notes": "Collared, long sleeves with buttoned cuffs, half button placket (popover). Tonal eyelet in diamond and ring motifs. Same shape family as the mint broderie shirt. Your photo.",
+   "img": "img/orange-broderie-shirt.webp",
+   "_f": [
+    "orange"
+   ]
   }
  ],
  "outfits": [
