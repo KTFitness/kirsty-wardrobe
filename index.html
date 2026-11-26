@@ -188,11 +188,11 @@ dialog.sheet::backdrop{background:rgba(10,14,20,.55)}
 </nav>
 <dialog class="sheet" id="sheet"><div class="sheet-in" id="sheetBody"></div></dialog>
 
-<script src="style.js?v=202611240703"></script>
+<script src="style.js?v=202611270444"></script>
 <script>
 /* Home-screen apps hold on to old copies. On open, check version.txt; if a newer version is live, refresh the cached files and reload once. */
 if("serviceWorker" in navigator){window.addEventListener("load",()=>{navigator.serviceWorker.register("sw.js").catch(()=>{});});}
-const APPV="202611240703";
+const APPV="202611270444";
 fetch("version.txt",{cache:"no-store"}).then(r=>r.ok?r.text():"").then(v=>{v=v.trim();if(!v||v===APPV)return;
   let tried="";try{tried=sessionStorage.getItem("kw:upd")||"";}catch(e){}if(tried===v)return;try{sessionStorage.setItem("kw:upd",v);}catch(e){}
   Promise.all([fetch("index.html",{cache:"reload"}),fetch("./",{cache:"reload"})]).catch(()=>{}).then(()=>location.reload());}).catch(()=>{});
@@ -467,6 +467,47 @@ function activeCombos(se,seed){const r=rng(seed);const X=walkWx(se);const A=D.it
     const o={id:"act-"+P.map(p=>p.id).join("+"),name:"Activewear",itemIds:P.map(p=>p.id),base:P.filter(p=>p.category!=="shoes").map(p=>p.id),occasions:["Active"],season:se,why};
     if(NO.has(ckey(o)))continue;out.push(o);usedB.add(b.id);P.slice(1).forEach(p=>{if(p.category!=="shoes"&&!/rain|puffer|down/i.test(p.name))usedT.add(p.id);});}
   return out;}
+
+/* Summer outfit formulas (from Kirsty's CM Style Squad guide). Each builds outfits only from pieces she owns. */
+const FORMULAS=[
+ {k:"f1",name:"Linen pant + fitted tank + flat sandal",wear:"Errands, lunches",occ:"Everyday"},
+ {k:"f2",name:"Midi dress + flat sandal + straw bag",wear:"Weekends, BBQs, Christmas lunch",occ:"Lunch out"},
+ {k:"f3",name:"Tailored short + relaxed button-up shirt + polished flats",wear:"Hot days when you still want to look polished",occ:"Everyday"},
+ {k:"f4",name:"Midi skirt + casual tee + sneaker",wear:"Running around all day",occ:"Everyday"},
+ {k:"f5",name:"Co-ord set (top and bottom in one fabric)",wear:"Smart casual, holidays, travel",occ:"Smart casual"}];
+function fTxt(i){return (i.name+" "+(i.fabric||"")+" "+(i.notes||"")).toLowerCase();}
+function fPools(){const t=wxT(),ok=i=>i.category!=="activewear"&&(!i.seasons||!i.seasons.length||i.seasons.includes("Summer")||i.seasons.includes("Spring"))&&Stylist.tempOk(i,t!=null?Math.max(t,22):22);
+ const I=D.items.filter(ok),nm=i=>i.name.toLowerCase(),F=fTxt;
+ const sandal=I.filter(i=>i.category==="shoes"&&/slide|sandal|espadrille|toe-loop/.test(nm(i))&&!/heel|platform|stiletto/.test(nm(i)));
+ const polished=I.filter(i=>i.category==="shoes"&&/loafer|flats|moccasin|ballet|mary jane/.test(nm(i))&&!/mule|heel|stiletto|pump/.test(nm(i)));
+ const sneaker=I.filter(i=>i.category==="shoes"&&i.sub!=="ashoes"&&/sneaker|samba|gazelle/.test(nm(i)));
+ const straw=I.filter(i=>i.category==="bags"&&/raffia|straw|woven|basket|wicker|jute|crochet/.test(nm(i)));
+ const tanBag=I.filter(i=>i.category==="bags"&&/tan|natural|cream/.test(nm(i)+" "+(i.colours||[]).join(" "))&&!/clutch|minaudi|evening|wristlet|pouch/.test(nm(i)));
+ return {
+  f1:{a:I.filter(i=>i.category==="trousers"&&/linen/.test(F(i))&&!/jean|denim/.test(nm(i))),b:I.filter(i=>["tops","knitwear"].includes(i.category)&&/tank|cami|sleeveless|shell|halter/.test(nm(i))&&!/crop/.test(nm(i))),s:sandal},
+  f2:{a:I.filter(i=>i.category==="dresses"&&/midi|maxi/.test(F(i))),s:sandal,bag:straw.length?straw:tanBag,bagMissing:!straw.length},
+  f3:{a:I.filter(i=>i.category==="shorts"&&!/cut-off|distressed|rib-knit/.test(nm(i))),b:I.filter(i=>i.category==="tops"&&/shirt/.test(nm(i))&&!/t-shirt|tee|crop/.test(nm(i))),s:polished},
+  f4:{a:I.filter(i=>i.category==="skirts"&&/midi|maxi/.test(F(i))),b:I.filter(i=>["tops","knitwear"].includes(i.category)&&/\btee\b|t-shirt/.test(nm(i))&&!/long-sleeve|long sleeve/.test(nm(i))),s:sneaker},
+  f5:{sets:I.filter(i=>["tops","knitwear","outerwear"].includes(i.category)&&i.setWith&&byId(i.setWith)).map(i=>[i,byId(i.setWith)]).concat((()=>{const m=I.filter(i=>/^mocha rib-knit/i.test(i.name));const top=m.find(i=>/top/i.test(i.name));return top?m.filter(i=>i!==top&&i.category!=="knitwear").map(b=>[top,b]):[];})()),s:sandal.concat(sneaker,polished)}};}
+function fBest(L,ref,r,seen){if(!L||!L.length)return null;seen=seen||new Set();const x=L.map(x=>[x,ref.reduce((t,q)=>t+Stylist.colFit(x,q),0)/ref.length+(r?r()*0.35:0)-(seen.has(x.id)?0.4:0)]).sort((a,b)=>b[1]-a[1])[0][0];seen.add(x.id);return x;}
+function formulaOutfits(k,seed){const P=fPools()[k],F=FORMULAS.find(f=>f.k===k),r=rng(seed),NO=new Set(allDisliked()),out=[],used=new Set(),seenS=new Set(),seenB=new Set();
+ const pk=c=>{const n=c.filter(p=>Stylist.pkind(p)).length;return n<=1;};
+ let cand=[];
+ if(k==="f2")cand=P.a.map(d=>[d]);
+ else if(k==="f5")cand=P.sets;
+ else for(const a of P.a)for(const b of P.b)if(pk([a,b]))cand.push([a,b,Stylist.colFit(a,b)]);
+ cand=cand.map(c=>{const cl=c.filter(x=>x&&x.id);return {cl,sc:(c[2]!=null?c[2]:0.6)+r()*0.45};}).filter(c=>!NO.has(c.cl.map(p=>p.id).sort().join(","))).sort((a,b)=>b.sc-a.sc);
+ for(const c of cand){if(out.length>=3)break;if(c.cl.some(p=>used.has(p.id)))continue;c.cl.forEach(p=>used.add(p.id));
+  const sh=fBest(P.s,c.cl,r,seenS),bag=P.bag?fBest(P.bag,c.cl,r,seenB):null,base=c.cl.map(p=>p.id),ids=base.concat([sh,bag].filter(Boolean).map(x=>x.id));
+  out.push({id:"fx-"+k+"-"+base.join("+"),name:F.name.split(" + ")[0].replace(/^Co-ord.*/,"Co-ord set")+": "+c.cl.map(p=>p.name).join(" with "),itemIds:ids,base,occasions:[F.occ],why:k==="f2"&&P.bagMissing&&bag?`You don't have a straw bag yet, so the ${bag.name.toLowerCase()} stands in.`:"",fk:k});}
+ return {list:out};}
+function formulaPanel(){const t=wxT();S.fk=S.fk||(t!=null&&t>=28?"f2":t!=null&&t>=24?"f3":"f4");const F=FORMULAS.find(f=>f.k===S.fk);
+ const R=formulaOutfits(S.fk,Number(new Date().toISOString().slice(0,10).replace(/-/g,''))+(S.fSeed||0)*7907);S.fList=R.list;
+ return `<section class="panel today"><div><h3 style="margin:0">Summer formulas</h3><p class="lede" style="margin:4px 0 0">Pick a formula and the app fills it from your wardrobe.</p></div>
+ <div class="chips" role="group" aria-label="Formula">${FORMULAS.map((f,i)=>`<button class="chip" type="button" data-fk="${f.k}" aria-pressed="${S.fk===f.k}">${i+1}. ${esc(f.name.replace(/ \(.*\)/,""))}</button>`).join("")}</div>
+ <p class="lede" style="margin:0;font-size:13px">Wear it: ${esc(F.wear)}.</p>
+ ${R.list.length?`<div class="ogrid">${R.list.map((o,i)=>`<article class="ocard">${collage(o.itemIds,o.base[0])}<div class="meta"><div class="nm">${esc(o.name)}</div>${o.why?`<p class="why">${esc(o.why)}</p>`:""}<div class="row">${(taste.liked||[]).includes(o.base.slice().sort().join(","))?`<span class="fav" aria-pressed="true" style="cursor:default">♥ Liked</span>`:`<button class="btn" type="button" data-likef="${i}">Like</button><button class="btn ghost" type="button" data-nopef="${i}">Not for me</button>`}${wornBtn(o)}</div></div></article>`).join("")}</div>
+ <div class="row"><button class="btn ghost" type="button" data-fmore>Three others</button></div>`:`<div class="empty"><span>Nothing in your wardrobe fits this formula yet.</span></div>`}</section>`;}
 function vOutfits(){
   const all=allOutfits().filter(o=>!hidden.includes(o.id));
   const liked=all.filter(isLiked),ideas=all.filter(o=>!isLiked(o)&&!o.liked);
@@ -487,6 +528,7 @@ function vOutfits(){
   <section class="panel today"><div><h3 style="margin:0">What to wear today</h3>${S.wx?wxLine():`<p class="lede" style="margin:4px 0 0">Three of your liked outfits and inspiration looks that suit ${se.toLowerCase()}.</p>`}</div>
    ${today.length?`<div class="minigrid three">${today.map(o=>miniTile(o)).join("")}</div><div class="row"><button class="btn ghost" type="button" id="todayMore">Show me six others</button></div>`
      :`<p class="lede">Like a few outfits in Style me and they'll show up here.</p>`}</section>
+  ${formulaPanel()}
   ${act.length?`<section class="panel today"><div><h3 style="margin:0">Dog walk and activewear</h3><p class="lede" style="margin:4px 0 0">${(()=>{const X=walkWx(se);return `${S.wx?Math.round(X.T)+"° at 8am":"No forecast yet, going by the season"}${X.rain?(X.heavy?", heavy rain":", light rain"):""}${X.wind?", windy":""}. ${X.band==="cold"?"Long pants and a puffer.":X.band==="mid"?"Long pants and a sweatshirt, jumper, fleece, zip top or vest.":"Shorts and a tee."}`;})()}</p></div>
    <div class="minigrid three">${act.map(o=>miniTile(o)).join("")}</div><div class="row"><button class="btn ghost" type="button" id="actMore">Three others</button></div></section>`:""}
   ${(()=>{const B=all.filter(isBuilt).reverse();if(!B.length)return "";const open=!!S.openG.__built;return `<h3 style="margin:22px 0 8px">Built by you <span class="n">${B.length}</span></h3>
@@ -965,6 +1007,10 @@ document.addEventListener("click",async e=>{
     S.finOrig=null;sheet.close();S.openG=S.openG||{};S.openG.__built=true;render();toast("Saved as a new outfit. The original is unchanged. Find it at the top of Built by you.");return;}
   if(t.dataset.fshoe!==undefined||t.dataset.fbag!==undefined){const id=S.finId;const f=fin[id]||{};if(t.dataset.fshoe!==undefined)f.shoes=t.dataset.fshoe||null;if(t.dataset.fbag!==undefined)f.bag=t.dataset.fbag||null;fin[id]=f;LS.set("finish",fin);openFinish(id);render();return;}
   if(t.dataset.findone!==undefined){const o=allOutfits().find(x=>x.id===S.finId);if(o){sheetBody.innerHTML=`<div class="sheet-head"><h2>Outfit</h2><button class="iconbtn" type="button" data-close>Close</button></div>${outfitCard(o)}`;}return;}
+  if(t.dataset.fk){S.fk=t.dataset.fk;S.fSeed=0;render();return;}
+  if(t.dataset.fmore!==undefined){S.fSeed=(S.fSeed||0)+1;render();return;}
+  if(t.dataset.likef!==undefined&&S.fList){const o=S.fList[+t.dataset.likef];if(!o)return;taste.liked.push(o.base.slice().sort().join(","));taste.n++;LS.set("taste",taste);mine=mine.concat({id:"m"+Date.now(),name:o.name,itemIds:o.itemIds.slice(),occasions:o.occasions,why:"You liked this from Summer formulas."});LS.set("mine",mine);render();return;}
+  if(t.dataset.nopef!==undefined&&S.fList){const o=S.fList[+t.dataset.nopef];if(!o)return;taste.disliked.push(o.base.slice().sort().join(","));taste.n++;LS.set("taste",taste);render();askWhy(o.base);return;}
   if(t.dataset.likesur!==undefined&&S.surprise){const o=S.surprise;const core=(o.base||o.itemIds).filter(id=>{const it=byId(id);return it&&!ACC.includes(it.category);});const k=core.slice().sort().join(",");taste.liked.push(k);taste.n++;LS.set("taste",taste);
     const rec={id:"m"+Date.now(),name:o.name,itemIds:o.itemIds.slice(),occasions:o.occasions,why:"You liked this from Surprise me."};mine=mine.concat(rec);LS.set("mine",mine);S.surprise=null;render();return;}
   if(t.dataset.nopesur!==undefined&&S.surprise){const o=S.surprise;const core=(o.base||o.itemIds).filter(id=>{const it=byId(id);return it&&!ACC.includes(it.category);});taste.disliked.push(core.slice().sort().join(","));taste.n++;LS.set("taste",taste);surprise();render();askWhy(o.base||o.itemIds);return;}
