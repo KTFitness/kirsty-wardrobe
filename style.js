@@ -106,7 +106,11 @@ const shirtLayer=l=>isOver(l)||(l.category==="outerwear"&&/shirt/i.test(l.name))
 const isCardi=l=>/cardigan/i.test(l.name+" "+l.id)||(l.category==="knitwear"&&isWarmLayer(l));
 const isJumper=p=>p.category==="knitwear"&&!isWarmLayer(p)&&!isVest(p)&&subOf(p,"knitwear")==="jumper";
 const baseLayer=l=>/cardigan|blazer|knit jacket/i.test(l.name)||shirtLayer(l);
-const layerOk=(ps,l)=>!(/poncho|cape\b/i.test(l.name)&&/turtleneck|mock/i.test(l.name)&&ps.some(p=>p!==l&&/turtleneck|mock[- ]neck|funnel|hood/i.test(p.name+" "+(p.notes||""))))&&!(isCardi(l)&&ps.some(p=>p!==l&&isJumper(p)))&&(!shirtLayer(l)||ps.every(p=>p===l||!["tops","knitwear"].includes(p.category)||layerBase(p)));
+const onePiece=d=>d&&d.category==="dresses"&&/playsuit|jumpsuit/i.test(d.name)?(/playsuit/i.test(d.name)?"play":"jump"):null;
+const jsUnder=t=>t.category==="tops"&&/\btee\b|t-shirt|breton/i.test(t.name)&&!/crop|polo|tank|cami|sleeveless/i.test(t.name)&&!sleeveless(t)&&(!pkind(t)||/strip/i.test((t.pattern||"")+" "+t.name));
+const jacketL=l=>l.category==="outerwear"&&!shirtLayer(l)&&!/poncho|cape\b|vest|gilet/i.test(l.name);
+const onePieceLayerOk=(ps,l)=>{const k=ps.map(onePiece).find(Boolean);if(!k)return true;return k==="play"?(jacketL(l)||isCardi(l)):jacketL(l);};
+const layerOk=(ps,l)=>onePieceLayerOk(ps,l)&&!(/poncho|cape\b/i.test(l.name)&&/turtleneck|mock/i.test(l.name)&&ps.some(p=>p!==l&&/turtleneck|mock[- ]neck|funnel|hood/i.test(p.name+" "+(p.notes||""))))&&!(isCardi(l)&&ps.some(p=>p!==l&&isJumper(p)))&&(!shirtLayer(l)||ps.every(p=>p===l||!["tops","knitwear"].includes(p.category)||layerBase(p)));
 /* A collared shirt can sit under a crew or scoop-neck dress with the collar showing. */
 const collarShirt=it=>isShirt(it)&&(isOver(it)||/collar/i.test((it.notes||"")+it.name))&&!/band collar|band-collar|collarless|cropped|crop top|popover|open collar/i.test((it.notes||"")+it.name)&&!sleeveless(it);
 const collarDress=d=>d.category==="dresses"&&(!!d.underShirts||!d.overTop&&!/1950s|pinafore|maxi|halter|strapless|one-shoulder|wrap|shirt dress|v-neck|v neck|slip|playsuit|jumpsuit|sequin|tulle|turtleneck|appliqu|cut-out|mock|stand collar|lace|feather|cowl|off-shoulder|off-the-shoulder|guipure|funnel|boat neck|mesh/i.test(d.name+" "+(d.notes||"")));
@@ -329,12 +333,12 @@ function suggest(anchor,items,ctx){if(!notActive(anchor))return [];items=items.f
      for(const j of J)for(const sh of Sh)if(jsOk(j,sh))cores.push([j,sh,anchor]);
      const Te=WI&&teeOver(WI)?[WI]:rk(tops.filter(teeOver)),Su=WI&&shirtUnder(WI)?[WI]:rk(tops.filter(shirtUnder)).slice(0,3);
      for(const t of Te)for(const sh of Su)if(teeShirtOk(t,sh))cores.push([t,sh,anchor]);}
-  }else if(ac==="dresses"&&(anchor.overTop||/pinafore/.test(lc(anchor)))){const U=WI&&tops.includes(WI)?[WI]:tops.filter(t=>!sleeveless(t)&&!isVest(t)&&(!anchor.overTop||!/shirt|blouse|polo/i.test(t.name.replace(/T-shirt/ig,""))));for(const t of U)cores.push([anchor,t]);
-  }else if(ac==="dresses"){cores.push([anchor]);if(cool||season==="Spring")for(const l of layers)cores.push([anchor,l]);
-    if(collarDress(anchor)&&(cool||season==="Spring")&&!(ctx.tmax>=26)){const U=WI&&tops.includes(WI)?[WI]:tops.filter(t=>collarShirt(t)&&(!pkind(anchor)||!pkind(t))&&underOk(anchor,t));for(const t of U)cores.push([anchor,t]);}
+  }else if(ac==="dresses"&&(anchor.overTop||/pinafore/.test(lc(anchor)))){if(onePiece(anchor)==="jump")cores.push([anchor]);const U=(WI&&tops.includes(WI)?[WI]:tops).filter(t=>onePiece(anchor)==="jump"?jsUnder(t):!sleeveless(t)&&!isVest(t)&&(!anchor.overTop||!/shirt|blouse|polo/i.test(t.name.replace(/T-shirt/ig,""))));for(const t of U)cores.push([anchor,t]);
+  }else if(ac==="dresses"){cores.push([anchor]);if(cool||season==="Spring")for(const l of layers.filter(l=>onePieceLayerOk([anchor],l)))cores.push([anchor,l]);
+    if(!onePiece(anchor)&&collarDress(anchor)&&(cool||season==="Spring")&&!(ctx.tmax>=26)){const U=WI&&tops.includes(WI)?[WI]:tops.filter(t=>collarShirt(t)&&(!pkind(anchor)||!pkind(t))&&underOk(anchor,t));for(const t of U)cores.push([anchor,t]);}
     if(!cool)for(const u of unders.filter(u=>/linen|tee/.test(u.id)))cores.push([anchor]);}
   else{
-    for(const d of dresses)cores.push([d,anchor]);
+    for(const d of dresses)if(!["outerwear","knitwear"].includes(anchor.category)||onePieceLayerOk([d],anchor))cores.push([d,anchor]);
     const ts=tops.filter(t=>layerOk([t],anchor)).map(t=>[t,SC([t,anchor],ctx).s]).sort((a,b)=>b[1]-a[1]).slice(0,18).map(x=>x[0]);
     const bs=bottoms.map(t=>[t,SC([t,anchor],ctx).s]).sort((a,b)=>b[1]-a[1]).map(x=>x[0]);
     for(const t of ts)for(const b of bs)cores.push([t,b,anchor]);
@@ -494,5 +498,5 @@ const FACETS={
   ["bootH","Boot height",[["ankle","Ankle"],["calf","Calf"],["knee","Knee"]],i=>{if(i.bootH)return i.bootH;const t=txt(i);if(!/boot/.test(t))return null;if(/knee/.test(t))return "knee";if(/calf/.test(t))return "calf";return "ankle";}]]};
 
 const colFit=(x,y)=>{const A=mainFams(x),B=mainFams(y);if(!A.length||!B.length)return 0.5;let t=0;for(const a of A)for(const b of B)t+=pair(a,b);return t/(A.length*B.length);};
-window.Stylist={tempOk,colFit,baseLayer,layerOk,layerTip,FACETS,subOf,SUBS,busyClash,addLayer,finish,coreKey:ps=>ps.filter(p=>!["shoes","bags","accessories"].includes(p.category)).map(p=>p.id).sort().join(","),suggest,features,families,pkind,formality,hemTip,hairTip,shoeTip};
+window.Stylist={onePiece,jsUnder,onePieceLayerOk,tempOk,colFit,baseLayer,layerOk,layerTip,FACETS,subOf,SUBS,busyClash,addLayer,finish,coreKey:ps=>ps.filter(p=>!["shoes","bags","accessories"].includes(p.category)).map(p=>p.id).sort().join(","),suggest,features,families,pkind,formality,hemTip,hairTip,shoeTip};
 })();

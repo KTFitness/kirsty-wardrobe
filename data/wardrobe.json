@@ -1675,7 +1675,7 @@
     "Winter",
     "Spring"
    ],
-   "notes": "Shirt collar, short sleeves, brass zip front, seamed bodice, patch pockets, flared legs. Your photo. (One entry covers your near-identical pairs.)",
+   "notes": "Shirt collar, short sleeves, brass zip front, seamed bodice, patch pockets, flared legs. Your photo. (One entry covers your near-identical pairs.). Can go over a plain or striped tee (short or long sleeve), and/or under a jacket. Nothing else.",
    "img": "img/denim-zip-front-flare-jumpsuit.webp",
    "overTop": true
   },
@@ -5171,14 +5171,13 @@
     "Summer",
     "Autumn"
    ],
-   "notes": "Sleeveless playsuit, V-neck, back zip, big patch pockets edged in cream rope. Works over a tee too. Your photo.",
+   "notes": "Sleeveless playsuit, V-neck, back zip, big patch pockets edged in cream rope. Works over a tee too. Your photo. Worn on its own, or with a jacket or cardigan over it. Nothing underneath.",
    "img": "img/gorman-navy-rope-trim-playsuit.webp",
    "shape": "playsuit",
    "_f": [
     "navy",
     "cream"
-   ],
-   "overTop": true
+   ]
   },
   {
    "id": "kivari-botanical-stamp-playsuit",
@@ -5195,7 +5194,7 @@
     "Spring",
     "Summer"
    ],
-   "notes": "Short-sleeve shirt playsuit, pink collar, cuffs and hems, chest pockets, self belt with rattan buckle. Your photo.",
+   "notes": "Short-sleeve shirt playsuit, pink collar, cuffs and hems, chest pockets, self belt with rattan buckle. Your photo. Worn on its own, or with a jacket or cardigan over it. Nothing underneath.",
    "img": "img/kivari-botanical-stamp-playsuit.webp",
    "shape": "playsuit"
   },
@@ -7418,11 +7417,12 @@
     "Autumn",
     "Winter"
    ],
-   "notes": "Sleeveless, round neck, crossed straps at the back, waist band, wide legs, full length. Dressy. Your photo.",
+   "notes": "Sleeveless, round neck, crossed straps at the back, waist band, wide legs, full length. Dressy. Your photo. Can go over a plain or striped tee (short or long sleeve), and/or under a jacket. Nothing else.",
    "img": "img/black-crossback-wide-leg-jumpsuit.webp",
    "_f": [
     "black"
-   ]
+   ],
+   "overTop": true
   },
   {
    "id": "dusty-rose-guipure-lace-midi-dress",
