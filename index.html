@@ -188,11 +188,11 @@ dialog.sheet::backdrop{background:rgba(10,14,20,.55)}
 </nav>
 <dialog class="sheet" id="sheet"><div class="sheet-in" id="sheetBody"></div></dialog>
 
-<script src="style.js?v=202612041231"></script>
+<script src="style.js?v=202612131323"></script>
 <script>
 /* Home-screen apps hold on to old copies. On open, check version.txt; if a newer version is live, refresh the cached files and reload once. */
 if("serviceWorker" in navigator){window.addEventListener("load",()=>{navigator.serviceWorker.register("sw.js").catch(()=>{});});}
-const APPV="202612041231";
+const APPV="202612131323";
 fetch("version.txt",{cache:"no-store"}).then(r=>r.ok?r.text():"").then(v=>{v=v.trim();if(!v||v===APPV)return;
   let tried="";try{tried=sessionStorage.getItem("kw:upd")||"";}catch(e){}if(tried===v)return;try{sessionStorage.setItem("kw:upd",v);}catch(e){}
   Promise.all([fetch("index.html",{cache:"reload"}),fetch("./",{cache:"reload"})]).catch(()=>{}).then(()=>location.reload());}).catch(()=>{});
@@ -228,7 +228,13 @@ let DV=0;
 function toast(msg){let el=document.getElementById("toast");if(!el){el=document.createElement("div");el.id="toast";el.setAttribute("role","status");el.style.cssText="position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#1d1d1f;color:#fff;padding:12px 16px;border-radius:12px;font-size:15px;z-index:99;max-width:88vw;text-align:center;box-shadow:0 6px 20px rgba(0,0,0,.25);transition:opacity .3s;pointer-events:none";document.body.appendChild(el);}el.textContent=msg;el.style.opacity="1";clearTimeout(toast.t);toast.t=setTimeout(()=>el.style.opacity="0",3500);}
 const memo=(fn)=>{let k=-1,v;return ()=>{const sg=DV+"|"+D.items.length+"|"+D.outfits.length+"|"+D.inspo.length;if(sg!==k){v=fn();k=sg;}return v;};};
 const LS={get(k,d){try{const v=localStorage.getItem("kw:"+k);return v?JSON.parse(v):d;}catch(e){return d;}},
-  set(k,v){DV++;try{localStorage.setItem("kw:"+k,JSON.stringify(v));}catch(e){}}};
+  set(k,v){DV++;try{localStorage.setItem("kw:"+k,JSON.stringify(v));if(!LS_UI.includes(k))localStorage.setItem("kw:changedAt",String(Date.now()));}catch(e){}}};
+const LS_UI=["sort","isort","useRules","lastBackup"];
+/* Backup: a file of everything kept on this device, saved via the share sheet (Files / iCloud Drive / AirDrop) and merged back in with Restore. */
+const BK={last(){return +(localStorage.getItem("kw:lastBackup")||0);},changed(){return +(localStorage.getItem("kw:changedAt")||0);},
+  due(){const c=this.changed(),l=this.last();return c>l&&(!l||Date.now()-l>7*864e5);},
+  when(t){if(!t)return "never";const d=Math.floor((Date.now()-t)/864e5);return d<1?"today":d===1?"yesterday":d+" days ago";}};
+try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});}catch(e){}
 let taste=LS.get("taste",{w:{},n:0,liked:[],disliked:[]}),useRules=LS.get("useRules",false);
 let worn=LS.get("worn",[]);const WREG={};
 let fin=LS.get("finish",{}),unliked=LS.get("unliked",[]),favs=LS.get("favs",[]),hidden=LS.get("hidden",[]),mine=LS.get("mine",[]),gone=LS.get("gone",[]),inspoGone=LS.get("inspoGone",[]),inspoEdits=LS.get("inspoEdits",{}),wish=LS.get("wish",[]),catFix=LS.get("catFix",{});
@@ -681,7 +687,14 @@ function openFinish(id){const o=allOutfits().find(x=>x.id===id);if(!o)return;if(
    <h3 style="margin:4px 0">Bag</h3><div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px">${r.bags.map(i=>tile(i,"data-fbag",curBag===i)).join("")}<button type="button" class="card pick" data-fbag="" aria-pressed="${!curBag}"><div class="tile" style="display:grid;place-items:center;font-size:13px">No bag</div></button></div>
    <div class="row"><button class="btn" type="button" data-findone>Done</button><button class="btn ghost" type="button" data-finnew>Save as a new outfit</button></div><p class="lede" style="margin:0;font-size:13px">Done changes this outfit. Save as a new outfit keeps this one as it was and adds the new shoes and bag as a separate outfit.</p>`;
   if(!sheet.open)sheet.showModal();}
-function devicePanel(){return `<section class="panel" style="margin-top:22px;gap:8px"><h3 style="margin:0">Phone and iPad</h3>
+function devicePanel(){const lb=BK.last(),dirty=BK.changed()>lb;return `<section class="panel" id="backupPanel" style="margin-top:22px;gap:8px"><h3 style="margin:0">Backup</h3>
+  <p class="lede" style="margin:0">Your favourites, hidden outfits, outfits you've built, ratings, trips, wishlist and shoe choices live only on this device. Save a backup to iCloud Drive so they're safe if the phone is lost or replaced.</p>
+  <p class="status" style="margin:0">Last backup: ${BK.when(lb)}${dirty&&lb?" (changes since)":""}</p>
+  <div class="row"><button class="btn" type="button" id="bkSave">Save a backup</button><button class="btn ghost" type="button" id="bkLoad">Restore from a backup</button></div>
+  <p class="lede" style="margin:0;font-size:13px">Save a backup opens the share sheet: choose Save to Files, then iCloud Drive. Restore merges the backup into this device, so nothing here is lost. It also works to bring the iPad up to date with the phone.</p>
+  <input type="file" id="bkFile" accept=".json,.txt,application/json,text/plain" hidden>
+  ${S.bkMsg?`<p class="status" style="margin:0">${esc(S.bkMsg)}</p>`:""}</section>
+  <section class="panel" style="margin-top:12px;gap:8px"><h3 style="margin:0">Phone and iPad</h3>
   <p class="lede" style="margin:0">Each device keeps its own ratings, built outfits, trips, wishlist and shoe choices. To bring one up to date, tap Copy on the device you've been using, then Paste on the other. Nothing is lost: the two are merged.</p>
   <div class="row"><button class="btn ghost" type="button" id="devCopy">${S.copied==="dev"?"Copied":"Copy from this device"}</button><button class="btn ghost" type="button" id="devPaste">Paste from another device</button></div>
   ${S.devMsg?`<p class="status" style="margin:0">${esc(S.devMsg)}</p>`:""}</section>`;}
@@ -905,7 +918,10 @@ function copyText(o){
   return `Please add this outfit to my wardrobe app.\nName: ${o.name}\nItems: ${(o.itemIds||[]).map(id=>{const it=byId(id);return it?`${it.name} (${it.id})`:id;}).join(", ")}\nOccasions: ${(o.occasions||[]).join(", ")||"none set"}`;
 }
 
-document.addEventListener("change",e=>{const el=e.target;if(el.id==="mvCat"){const sel=$("#mvSub");[...sel.options].forEach(o=>{if(o.value)o.hidden=o.dataset.c!==el.value;});sel.value="";return;}if(el.id==="isort"){S.isort=el.value;LS.set("isort",S.isort);render();return;}
+document.addEventListener("change",e=>{const el=e.target;if(el.id==="bkFile"){const f=el.files&&el.files[0];if(!f)return;
+    f.text().then(txt=>{if(!txt.includes("KW-DEVICE")&&!txt.includes("\"taste\""))throw new Error("not a backup");const fb=favs.length,hb=hidden.length,m=devMerge(txt).replace(/^Merged\. /,"").replace(/\.$/,""),fa=favs.length-fb,ha=hidden.length-hb;
+      S.bkMsg=`Restored. ${m}${fa?`, plus ${fa} favourite${fa===1?"":"s"}`:""}${ha?` and ${ha} hidden outfit${ha===1?"":"s"}`:""}.`;render();})
+     .catch(()=>{S.bkMsg="That file isn't a wardrobe backup. Choose a file named Wardrobe backup.";render();});return;}if(el.id==="mvCat"){const sel=$("#mvSub");[...sel.options].forEach(o=>{if(o.value)o.hidden=o.dataset.c!==el.value;});sel.value="";return;}if(el.id==="isort"){S.isort=el.value;LS.set("isort",S.isort);render();return;}
   if(el.dataset&&(el.dataset.tlabel||el.dataset.tday||el.dataset.tpack)){const tr=tripById(S.tripId);if(!tr)return;
     if(el.dataset.tpack){const s=new Set(tr.packed||[]);el.checked?s.add(el.dataset.tpack):s.delete(el.dataset.tpack);tr.packed=[...s];saveTrips(tr);return;}
     const l=tr.looks.find(x=>x.id===(el.dataset.tlabel||el.dataset.tday));if(!l)return;if(el.dataset.tlabel)l.label=el.value;else{l.day=el.value;}saveTrips(tr);if(el.dataset.tday)render();return;}
@@ -1023,6 +1039,13 @@ document.addEventListener("click",async e=>{
   if(t.dataset.unblkpat){taste.blockPats=(taste.blockPats||[]).filter(k=>k!==t.dataset.unblkpat);taste.unblockPat=[...new Set((taste.unblockPat||[]).concat(t.dataset.unblkpat))];LS.set("taste",taste);render();return;}
   if(t.id==="resetTaste"){if(!t.dataset.armed){t.dataset.armed="1";t.textContent="Tap again to forget everything it learned";return;}
     taste={w:{},n:0,liked:[],disliked:[],ignoreSaved:true};LS.set("taste",taste);S.rated=[];render();return;}
+  if(t.id==="bkSave"){const now=new Date(),stamp=now.toISOString().slice(0,10),txt=devExport();
+    const done=()=>{try{localStorage.setItem("kw:lastBackup",String(Date.now()));}catch(e){}S.bkMsg="Backup saved. Keep it in iCloud Drive and you can restore it on any device.";render();};
+    let f=new File([txt],`Wardrobe backup ${stamp}.json`,{type:"application/json"});
+    if(navigator.canShare&&!navigator.canShare({files:[f]}))f=new File([txt],`Wardrobe backup ${stamp}.txt`,{type:"text/plain"});
+    if(navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f]}).then(done).catch(err=>{if(err&&err.name!=="AbortError"){S.bkMsg="The share sheet didn't open. Try again.";render();}});return;}
+    const a=document.createElement("a");a.href=URL.createObjectURL(f);a.download=f.name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},1000);done();return;}
+  if(t.id==="bkLoad"){const el=$("#bkFile");if(el){el.value="";el.click();}return;}
   if(t.id==="devCopy"){const txt=devExport();try{await navigator.clipboard.writeText(txt);S.copied="dev";S.devMsg="Copied. Now open the app on the other device, go to Outfits, scroll to the bottom and tap Paste from another device.";render();setTimeout(()=>{S.copied="";render();},2500);}
     catch(err){sheetBody.innerHTML=`<div class="sheet-head"><h2>Copy this</h2><button class="iconbtn" type="button" data-close>Close</button></div><p class="lede">Select all and copy, then paste it on the other device.</p><textarea rows="8" style="width:100%" readonly>${esc(txt)}</textarea>`;if(!sheet.open)sheet.showModal();sheetBody.querySelector("textarea").select();}
     return;}
@@ -1123,6 +1146,9 @@ fetch("data/wardrobe.json",{cache:"no-cache"}).then(r=>{if(!r.ok)throw new Error
   if(D.updated){const d=new Date(D.updated+"T00:00:00");$("#updated").textContent="Updated "+d.toLocaleDateString("en-AU",{day:"numeric",month:"short",year:"numeric"});}
   {let ch=false;for(const m of mine){const r=/^(.*) \(my version\)$/.exec(m.name||"");if(!r)continue;const p=D.inspo.find(x=>x.name===r[1]);if(p&&!inspoEdits[p.id]){inspoEdits[p.id]=(m.itemIds||[]).slice();ch=true;}}if(ch)LS.set("inspoEdits",inspoEdits);}
   render();loadWx();
+  try{if(!localStorage.getItem("kw:changedAt")&&(favs.length||hidden.length||mine.length||taste.liked.length||taste.disliked.length||trips.length||wish.length))localStorage.setItem("kw:changedAt",String(Date.now()));
+    const today=new Date().toDateString();if(BK.due()&&localStorage.getItem("kw:bkNag")!==today){localStorage.setItem("kw:bkNag",today);
+      setTimeout(()=>toast(BK.last()?`Last backup was ${BK.when(BK.last())}. Outfits tab, bottom of the page: Save a backup.`:"Your favourites and built outfits aren't backed up yet. Outfits tab, bottom of the page: Save a backup."),1500);}}catch(e){}
 }).catch(()=>{$("#view").innerHTML=`<div class="notice">Couldn't load the wardrobe list. Check your connection and reopen the app.</div>`;});
 </script>
 </body>
