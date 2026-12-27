@@ -79,8 +79,21 @@ function tempOk(it,tmax){if(tmax==null||!it)return true;const c=it.category,t=lc
     if(HEAVY.test(t)&&!(sleeveless(it)&&!/wool|fleece|boucl|velvet|cord/.test(t)))return false;
     if(tmax>=22&&["tops","knitwear","dresses","playsuits"].includes(c)&&longSleeve(it)&&!/shirt|blouse/.test(t))return false;
     if(tmax>=22&&/long-sleeve|long sleeve/.test(t)&&/knit|rib|tee/.test(t))return false;}
+  if(tmax>=26){const tf=t+" "+(it.fabric||"").toLowerCase();
+    /* Hot day: only light fabrics on the legs. Jeans, chinos, cargo, cord, suiting and ponte stay in the cupboard. */
+    if(c==="trousers"&&(/jean|denim|twill|chino|cargo|utility|cord|suiting|ponte|legging|wool|canvas/.test(tf)||!/linen|bamboo|silk|viscose|rayon|lyocell|tencel|cupro|voile|gauze|cheesecloth|crepe|chiffon|drawstring/.test(tf)))return false;
+    if(["tops","dresses","playsuits"].includes(c)&&longSleeve(it))return false;
+    if(c==="knitwear"&&!sleeveless(it))return false;
+    if((c==="skirts"||c==="shorts")&&/knit|wool|cord|ponte|suede|leather|velvet|tweed/.test(tf))return false;}
   if(tmax<18&&c==="shorts")return false;
   return true;}
+/* How well a piece suits a warm day: shorts, skirts, sleeveless and linen float up; long sleeves and trousers sink. */
+function warmScore(it){if(!it)return 0;const c=it.category,t=lc(it)+" "+(it.fabric||"").toLowerCase();let s=0;
+  if(c==="shorts")s+=3;else if(c==="skirts")s+=2;else if(c==="dresses"||c==="playsuits")s+=sleeveless(it)?3:2;
+  else if(c==="tops")s+=sleeveless(it)?2:/long|shirt/.test(t)&&!/short-sleeve|short sleeve/.test(t)?-1:1;
+  else if(c==="knitwear")s-=1;else if(c==="trousers")s+=/crop|culotte|3\/4/.test(t+" "+(it.hem||"")+" "+(it.sub||""))?0.5:-0.5;
+  if(/linen|cheesecloth|voile|gauze|seersucker|broderie|eyelet/.test(t))s+=1;
+  return s;}
 const isWarmLayer=it=>it.category==="outerwear"||(it.category==="knitwear"&&/cardigan/.test(lc(it)));
 const isUnder=it=>(it.category==="tops"||it.category==="knitwear")&&/basic-white-tee|basic-white-fitted-tee|basic-black-tee|basic-grey-tee|basic-black-relaxed-tee|basic-grey-relaxed-tee|basic-white-ls-crew|basic-pale-pink-ls|basic-white-linen|basic-black-turtleneck|fleece-turtleneck|uniqlo-light-blue-turtleneck|mock-neck|stripe long-sleeve|breton long-sleeve|navy-stripe-long/.test(it.id+" "+lc(it))&&!sleeveless(it);
 const inSeason=(it,season)=>!it.seasons||!it.seasons.length||it.seasons.includes(season);
@@ -498,5 +511,5 @@ const FACETS={
   ["bootH","Boot height",[["ankle","Ankle"],["calf","Calf"],["knee","Knee"]],i=>{if(i.bootH)return i.bootH;const t=txt(i);if(!/boot/.test(t))return null;if(/knee/.test(t))return "knee";if(/calf/.test(t))return "calf";return "ankle";}]]};
 
 const colFit=(x,y)=>{const A=mainFams(x),B=mainFams(y);if(!A.length||!B.length)return 0.5;let t=0;for(const a of A)for(const b of B)t+=pair(a,b);return t/(A.length*B.length);};
-window.Stylist={onePiece,jsUnder,onePieceLayerOk,tempOk,colFit,baseLayer,layerOk,layerTip,FACETS,subOf,SUBS,busyClash,addLayer,finish,coreKey:ps=>ps.filter(p=>!["shoes","bags","accessories"].includes(p.category)).map(p=>p.id).sort().join(","),suggest,features,families,pkind,formality,hemTip,hairTip,shoeTip};
+window.Stylist={warmScore,onePiece,jsUnder,onePieceLayerOk,tempOk,colFit,baseLayer,layerOk,layerTip,FACETS,subOf,SUBS,busyClash,addLayer,finish,coreKey:ps=>ps.filter(p=>!["shoes","bags","accessories"].includes(p.category)).map(p=>p.id).sort().join(","),suggest,features,families,pkind,formality,hemTip,hairTip,shoeTip};
 })();
