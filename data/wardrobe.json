@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-24",
+ "updated": "2026-12-27",
  "occasions": [
   "Everyday",
   "Lunch out",
@@ -14276,6 +14276,388 @@
    "_f": [
     "orange"
    ]
+  },
+  {
+   "id": "target-white-linen-v-neck-shift-dress",
+   "name": "Target white linen V-neck shift dress",
+   "category": "dresses",
+   "colours": [
+    "white"
+   ],
+   "pattern": "solid",
+   "fabric": "linen",
+   "seasons": [
+    "Spring",
+    "Summer",
+    "Autumn"
+   ],
+   "notes": "Sleeveless, V neck, seamed bodice with a high waist seam and centre front seam, straight shift to just above the knee. Bought at Target; picture is the Target product photo.",
+   "img": "img/target-white-linen-v-neck-shift-dress.webp"
+  },
+  {
+   "id": "target-light-wash-straight-jeans",
+   "name": "Target light-wash straight jeans",
+   "category": "trousers",
+   "colours": [
+    "light-blue denim"
+   ],
+   "pattern": "solid",
+   "fabric": "stretch denim",
+   "seasons": [
+    "Spring",
+    "Summer",
+    "Autumn",
+    "Winter"
+   ],
+   "notes": "High rise, five pockets, straight leg to the ankle. Bought at Target; picture is the Target product photo.",
+   "img": "img/target-light-wash-straight-jeans.webp",
+   "sub": "straight",
+   "hem": "full"
+  },
+  {
+   "id": "target-mid-wash-straight-jeans",
+   "name": "Target mid-wash straight jeans",
+   "category": "trousers",
+   "colours": [
+    "mid-blue denim"
+   ],
+   "pattern": "solid",
+   "fabric": "stretch denim",
+   "seasons": [
+    "Spring",
+    "Summer",
+    "Autumn",
+    "Winter"
+   ],
+   "notes": "High rise, five pockets, relaxed straight leg to the ankle. Bought at Target; picture is the Target product photo.",
+   "img": "img/target-mid-wash-straight-jeans.webp",
+   "sub": "straight",
+   "hem": "full"
+  },
+  {
+   "id": "target-black-straight-jeans",
+   "name": "Target black straight jeans",
+   "category": "trousers",
+   "colours": [
+    "black"
+   ],
+   "pattern": "solid",
+   "fabric": "denim",
+   "seasons": [
+    "Spring",
+    "Summer",
+    "Autumn",
+    "Winter"
+   ],
+   "notes": "High rise, five pockets, relaxed straight leg, full length. Bought at Target; picture is the Target product photo.",
+   "img": "img/target-black-straight-jeans.webp",
+   "sub": "straight",
+   "hem": "full"
+  },
+  {
+   "id": "target-brown-denim-short-sleeve-shirt-jacket",
+   "name": "Target brown denim short-sleeve shirt jacket",
+   "category": "tops",
+   "colours": [
+    "chocolate brown"
+   ],
+   "pattern": "solid",
+   "fabric": "cotton denim",
+   "seasons": [
+    "Spring",
+    "Summer",
+    "Autumn"
+   ],
+   "notes": "Boxy, collared, concealed snap front, two big chest patch pockets with flaps, short sleeves, curved hem, contrast topstitching. Works as a shirt or open as a light layer. Bought at Target; picture is the Target product photo.",
+   "img": "img/target-brown-denim-short-sleeve-shirt-jacket.webp",
+   "overshirt": true
+  },
+  {
+   "id": "target-brown-linen-drawstring-shorts",
+   "name": "Target brown linen drawstring shorts",
+   "category": "shorts",
+   "colours": [
+    "chocolate brown"
+   ],
+   "pattern": "solid",
+   "fabric": "linen",
+   "seasons": [
+    "Spring",
+    "Summer"
+   ],
+   "notes": "Elastic drawstring waist, side pockets, relaxed leg with deep turned-up hem band. Bought at Target; picture is the Target product photo.",
+   "img": "img/target-brown-linen-drawstring-shorts.webp",
+   "shape": "shorts"
+  },
+  {
+   "id": "target-coral-linen-drawstring-shorts",
+   "name": "Target coral linen drawstring shorts",
+   "category": "shorts",
+   "colours": [
+    "coral red"
+   ],
+   "pattern": "solid",
+   "fabric": "linen",
+   "seasons": [
+    "Spring",
+    "Summer"
+   ],
+   "notes": "Elastic drawstring waist, side pockets, wide relaxed leg with deep hem band, mid-thigh. Bought at Target; picture is the Target product photo.",
+   "img": "img/target-coral-linen-drawstring-shorts.webp",
+   "shape": "shorts"
+  },
+  {
+   "id": "target-black-linen-bias-midi-skirt",
+   "name": "Target black linen flared midi skirt",
+   "category": "skirts",
+   "colours": [
+    "black"
+   ],
+   "pattern": "solid",
+   "fabric": "linen",
+   "seasons": [
+    "Spring",
+    "Summer",
+    "Autumn"
+   ],
+   "notes": "High waist, seamed A-line that flares to a fluid midi hem. Bought at Target; picture is the Target product photo.",
+   "img": "img/target-black-linen-bias-midi-skirt.webp",
+   "shape": "midi"
+  },
+  {
+   "id": "target-coral-linen-sleeveless-shell-top",
+   "name": "Target coral linen sleeveless shell top",
+   "category": "tops",
+   "colours": [
+    "coral red"
+   ],
+   "pattern": "solid",
+   "fabric": "linen",
+   "seasons": [
+    "Spring",
+    "Summer"
+   ],
+   "notes": "Crew neck, sleeveless, boxy A-line with seam details, hip length. Matches the coral linen skirt. Bought at Target; picture is the Target product photo.",
+   "img": "img/target-coral-linen-sleeveless-shell-top.webp",
+   "setWith": "target-coral-linen-bias-midi-skirt"
+  },
+  {
+   "id": "target-black-linen-sleeveless-shell-top",
+   "name": "Target black linen sleeveless shell top",
+   "category": "tops",
+   "colours": [
+    "black"
+   ],
+   "pattern": "solid",
+   "fabric": "linen",
+   "seasons": [
+    "Spring",
+    "Summer"
+   ],
+   "notes": "Crew neck, sleeveless, boxy A-line with seam details, hip length. Same top as the coral and spot ones. Bought at Target; picture is the Target product photo.",
+   "img": "img/target-black-linen-sleeveless-shell-top.webp"
+  },
+  {
+   "id": "target-coral-linen-wide-crop-pants",
+   "name": "Target coral linen wide cropped pants",
+   "category": "trousers",
+   "colours": [
+    "coral red"
+   ],
+   "pattern": "solid",
+   "fabric": "linen",
+   "seasons": [
+    "Spring",
+    "Summer"
+   ],
+   "notes": "Elastic drawstring waist, side pockets, very wide culotte leg with a deep hem band, mid-calf. Bought at Target; picture is the Target product photo.",
+   "img": "img/target-coral-linen-wide-crop-pants.webp",
+   "sub": "cropped",
+   "hem": "crop"
+  },
+  {
+   "id": "target-cream-black-spot-linen-shell-top",
+   "name": "Target cream and black spot linen shell top",
+   "category": "tops",
+   "colours": [
+    "cream",
+    "black"
+   ],
+   "pattern": "polka dot",
+   "fabric": "linen",
+   "seasons": [
+    "Spring",
+    "Summer"
+   ],
+   "notes": "Crew neck, sleeveless, boxy A-line, hip length, black spots on cream. Matches the spot shorts. Bought at Target; picture is the Target product photo.",
+   "img": "img/target-cream-black-spot-linen-shell-top.webp",
+   "setWith": "target-cream-black-spot-linen-shorts"
+  },
+  {
+   "id": "target-coral-linen-bias-midi-skirt",
+   "name": "Target coral linen flared midi skirt",
+   "category": "skirts",
+   "colours": [
+    "coral red"
+   ],
+   "pattern": "solid",
+   "fabric": "linen",
+   "seasons": [
+    "Spring",
+    "Summer"
+   ],
+   "notes": "High waist, seamed A-line that flares to a fluid midi hem. Matches the coral shell top. Bought at Target; picture is the Target product photo.",
+   "img": "img/target-coral-linen-bias-midi-skirt.webp",
+   "shape": "midi",
+   "setWith": "target-coral-linen-sleeveless-shell-top"
+  },
+  {
+   "id": "target-cream-black-spot-linen-shorts",
+   "name": "Target cream and black spot linen shorts",
+   "category": "shorts",
+   "colours": [
+    "cream",
+    "black"
+   ],
+   "pattern": "polka dot",
+   "fabric": "linen",
+   "seasons": [
+    "Spring",
+    "Summer"
+   ],
+   "notes": "Elastic drawstring waist, side pockets, relaxed leg with turned-up hem, black spots on cream. Matches the spot shell top. Bought at Target; picture is the Target product photo.",
+   "img": "img/target-cream-black-spot-linen-shorts.webp",
+   "shape": "shorts",
+   "setWith": "target-cream-black-spot-linen-shell-top"
+  },
+  {
+   "id": "target-pink-linen-bias-midi-skirt",
+   "name": "Target pale pink linen flared midi skirt",
+   "category": "skirts",
+   "colours": [
+    "pale pink"
+   ],
+   "pattern": "solid",
+   "fabric": "linen",
+   "seasons": [
+    "Spring",
+    "Summer",
+    "Autumn"
+   ],
+   "notes": "High waist, seamed A-line that flares to a long fluid midi hem. Bought at Target; picture is the Target product photo.",
+   "img": "img/target-pink-linen-bias-midi-skirt.webp",
+   "shape": "midi"
+  },
+  {
+   "id": "gorman-rainbow-check-wide-linen-pants",
+   "name": "Gorman rainbow check wide-leg linen pants",
+   "category": "trousers",
+   "colours": [
+    "multicolour",
+    "pink",
+    "yellow",
+    "green",
+    "blue"
+   ],
+   "pattern": "large check",
+   "fabric": "linen",
+   "seasons": [
+    "Spring",
+    "Summer",
+    "Autumn"
+   ],
+   "notes": "High waist, button and zip fly, front pleats, wide full-length leg. Bright multicolour check. Picture is the seller's photo.",
+   "img": "img/gorman-rainbow-check-wide-linen-pants.webp",
+   "sub": "wide",
+   "hem": "full",
+   "busy": true
+  },
+  {
+   "id": "boden-green-cream-stripe-cord-jacket",
+   "name": "Boden green and cream stripe jacket",
+   "category": "outerwear",
+   "colours": [
+    "sage green",
+    "cream"
+   ],
+   "pattern": "wide stripe",
+   "fabric": "cotton canvas",
+   "seasons": [
+    "Spring",
+    "Summer",
+    "Autumn"
+   ],
+   "notes": "Cropped boxy chore-style jacket, collar, five tortoiseshell buttons, two patch pockets, wide vertical stripes. Picture is the seller's photo.",
+   "img": "img/boden-green-cream-stripe-cord-jacket.webp"
+  },
+  {
+   "id": "peta-jain-green-crossbody",
+   "name": "Peta + Jain green crossbody bag",
+   "category": "bags",
+   "colours": [
+    "kelly green"
+   ],
+   "pattern": "solid",
+   "fabric": "faux leather",
+   "seasons": [
+    "Spring",
+    "Summer",
+    "Autumn",
+    "Winter"
+   ],
+   "notes": "Rectangular zip-top camera bag, pebbled finish, gold + logo, wide green webbing strap with a small zip pouch clipped on. Picture is the seller's photo.",
+   "img": "img/peta-jain-green-crossbody.webp",
+   "shape": "crossbody"
+  },
+  {
+   "id": "gorman-green-broderie-puff-sleeve-dress",
+   "name": "Gorman green broderie puff-sleeve dress",
+   "category": "dresses",
+   "colours": [
+    "bright green"
+   ],
+   "pattern": "broderie anglaise",
+   "fabric": "cotton",
+   "seasons": [
+    "Spring",
+    "Summer"
+   ],
+   "notes": "Round neck, big puffed elbow sleeves, gathered waist seam, full midi skirt, back zip. All-over floral eyelet. New with tags. Picture is the seller's photo.",
+   "img": "img/gorman-green-broderie-puff-sleeve-dress.webp"
+  },
+  {
+   "id": "gorman-yellow-stripe-square-neck-top",
+   "name": "Gorman yellow and white stripe square-neck top",
+   "category": "tops",
+   "colours": [
+    "sunshine yellow",
+    "white"
+   ],
+   "pattern": "wide stripe",
+   "fabric": "linen",
+   "seasons": [
+    "Spring",
+    "Summer"
+   ],
+   "notes": "Square neck, wide straps, asymmetric button front with covered yellow buttons, stripes running both ways. Same fabric as the yellow stripe pinafore dress. New with tags. Picture is the seller's photo.",
+   "img": "img/gorman-yellow-stripe-square-neck-top.webp"
+  },
+  {
+   "id": "gorman-yellow-stripe-pocket-pinafore-dress",
+   "name": "Gorman yellow and white stripe pocket dress",
+   "category": "dresses",
+   "colours": [
+    "sunshine yellow",
+    "white"
+   ],
+   "pattern": "wide stripe",
+   "fabric": "linen",
+   "seasons": [
+    "Spring",
+    "Summer"
+   ],
+   "notes": "Straight square-neck strappy shift, knee length, two big patch pockets with cross-wise stripes. Same fabric as the yellow stripe top. Picture is the seller's photo.",
+   "img": "img/gorman-yellow-stripe-pocket-pinafore-dress.webp"
   }
  ],
  "outfits": [
