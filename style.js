@@ -74,15 +74,17 @@ const busyClash=ps=>{const cl=ps.filter(p=>p&&!["shoes","bags","accessories"].in
 const HEAVY=/jumper|sweater|sweat|fleece|turtleneck|roll-neck|mock-neck|funnel|cardigan|blazer|jacket|coat|puffer|parka|poncho|cape|\bwool|\bcords?\b|corduroy|velvet|boucl|tweed|felt|ponte|boots?\b|clogs?\b|moccasin/;
 function tempOk(it,tmax){if(tmax==null||!it)return true;const c=it.category,t=lc(it);
   if(["bags","accessories","activewear"].includes(c))return true;
-  if(tmax>=21){
-    if(c==="outerwear")return /shirt/.test(t)&&/linen|cotton|chambray/.test(t)&&tmax<24;
+  const tf=t+" "+(it.fabric||"").toLowerCase();
+  /* Kirsty's lines: above 21 no long sleeves (shirts included), above 23 no jeans or denim of any kind. */
+  const longSl=longSleeve(it)||(/shirt|blouse/.test(t)&&!/short[- ](cuffed )?sleeve|sleeveless|cap sleeve|puff|flutter|tee|t-shirt/.test(t));
+  if(tmax>21){
+    if(c==="outerwear")return false;
     if(HEAVY.test(t)&&!(sleeveless(it)&&!/wool|fleece|boucl|velvet|cord/.test(t)))return false;
-    if(tmax>=22&&["tops","knitwear","dresses","playsuits"].includes(c)&&longSleeve(it)&&!/shirt|blouse/.test(t))return false;
-    if(tmax>=22&&/long-sleeve|long sleeve/.test(t)&&/knit|rib|tee/.test(t))return false;}
-  if(tmax>=26){const tf=t+" "+(it.fabric||"").toLowerCase();
-    /* Hot day: only light fabrics on the legs. Jeans, chinos, cargo, cord, suiting and ponte stay in the cupboard. */
-    if(c==="trousers"&&(/jean|denim|twill|chino|cargo|utility|cord|suiting|ponte|legging|wool|canvas/.test(tf)||!/linen|bamboo|silk|viscose|rayon|lyocell|tencel|cupro|voile|gauze|cheesecloth|crepe|chiffon|drawstring/.test(tf)))return false;
-    if(["tops","dresses","playsuits"].includes(c)&&longSleeve(it))return false;
+    if(["tops","knitwear","dresses","playsuits"].includes(c)&&longSl)return false;}
+  if(tmax>23&&/jean|denim|chambray/.test((it.name+" "+(it.fabric||"")+" "+(it.pattern||"")).toLowerCase()))return false;
+  if(tmax>=26){
+    /* Hot day: only light fabrics on the legs. */
+    if(c==="trousers"&&(/twill|chino|cargo|utility|cord|suiting|ponte|legging|wool|canvas/.test(tf)||!/linen|bamboo|silk|viscose|rayon|lyocell|tencel|cupro|voile|gauze|cheesecloth|crepe|chiffon|drawstring/.test(tf)))return false;
     if(c==="knitwear"&&!sleeveless(it))return false;
     if((c==="skirts"||c==="shorts")&&/knit|wool|cord|ponte|suede|leather|velvet|tweed/.test(tf))return false;}
   if(tmax<18&&c==="shorts")return false;
