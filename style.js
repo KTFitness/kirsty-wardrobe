@@ -75,13 +75,13 @@ const HEAVY=/jumper|sweater|sweat|fleece|turtleneck|roll-neck|mock-neck|funnel|c
 function tempOk(it,tmax){if(tmax==null||!it)return true;const c=it.category,t=lc(it);
   if(["bags","accessories","activewear"].includes(c))return true;
   const tf=t+" "+(it.fabric||"").toLowerCase();
-  /* Kirsty's lines: above 21 no long sleeves (shirts included), above 23 no jeans or denim of any kind. */
+  /* Kirsty's lines: above 21 no long sleeves (shirts included), above 23 no jeans (denim skirts and shorts are fine). */
   const longSl=longSleeve(it)||(/shirt|blouse/.test(t)&&!/short[- ](cuffed )?sleeve|sleeveless|cap sleeve|puff|flutter|tee|t-shirt/.test(t));
   if(tmax>21){
     if(c==="outerwear")return false;
     if(HEAVY.test(t)&&!(sleeveless(it)&&!/wool|fleece|boucl|velvet|cord/.test(t)))return false;
     if(["tops","knitwear","dresses","playsuits"].includes(c)&&longSl)return false;}
-  if(tmax>23&&/jean|denim|chambray/.test((it.name+" "+(it.fabric||"")+" "+(it.pattern||"")).toLowerCase()))return false;
+  if(tmax>23&&c==="trousers"&&/jean|denim|chambray/.test((it.name+" "+(it.fabric||"")+" "+(it.pattern||"")).toLowerCase()))return false;
   if(tmax>=26){
     /* Hot day: only light fabrics on the legs. */
     if(c==="trousers"&&(/twill|chino|cargo|utility|cord|suiting|ponte|legging|wool|canvas/.test(tf)||!/linen|bamboo|silk|viscose|rayon|lyocell|tencel|cupro|voile|gauze|cheesecloth|crepe|chiffon|drawstring/.test(tf)))return false;
