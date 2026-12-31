@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28",
+ "updated": "2026-12-31",
  "occasions": [
   "Everyday",
   "Lunch out",
@@ -14658,6 +14658,63 @@
    ],
    "notes": "Straight square-neck strappy shift, knee length, two big patch pockets with cross-wise stripes. Same fabric as the yellow stripe top. Picture is the seller's photo.",
    "img": "img/gorman-yellow-stripe-pocket-pinafore-dress.webp"
+  },
+  {
+   "id": "chocolate-linen-topstitch-tank",
+   "name": "Chocolate linen topstitched shell tank",
+   "category": "tops",
+   "colours": [
+    "chocolate brown"
+   ],
+   "pattern": "solid",
+   "fabric": "linen",
+   "seasons": [
+    "Spring",
+    "Summer",
+    "Autumn"
+   ],
+   "notes": "Crew neck, sleeveless, boxy and slightly cropped, cream contrast topstitching down the front panels and around the hem. Co-ords with the chocolate linen maxi skirt and wide pants. Brand not recorded; picture is the product photo.",
+   "img": "img/chocolate-linen-topstitch-tank.webp",
+   "setWith": "chocolate-linen-topstitch-maxi-skirt"
+  },
+  {
+   "id": "chocolate-linen-topstitch-maxi-skirt",
+   "name": "Chocolate linen topstitched maxi skirt",
+   "category": "skirts",
+   "colours": [
+    "chocolate brown"
+   ],
+   "pattern": "solid",
+   "fabric": "linen",
+   "seasons": [
+    "Spring",
+    "Summer",
+    "Autumn"
+   ],
+   "notes": "High waist, bias-cut A-line to the ankle with a cream topstitched hem band. Co-ords with the chocolate linen shell tank. Brand not recorded; picture is the product photo.",
+   "img": "img/chocolate-linen-topstitch-maxi-skirt.webp",
+   "shape": "maxi",
+   "setWith": "chocolate-linen-topstitch-tank"
+  },
+  {
+   "id": "chocolate-linen-wide-drawstring-pants",
+   "name": "Chocolate linen wide-leg drawstring pants",
+   "category": "trousers",
+   "colours": [
+    "chocolate brown"
+   ],
+   "pattern": "solid",
+   "fabric": "linen",
+   "seasons": [
+    "Spring",
+    "Summer",
+    "Autumn"
+   ],
+   "notes": "Elastic drawstring waist, side pockets, wide straight leg, full length. Go with the chocolate linen shell tank. Brand not recorded; picture is the product photo.",
+   "img": "img/chocolate-linen-wide-drawstring-pants.webp",
+   "sub": "wide",
+   "hem": "full",
+   "setWith": "chocolate-linen-topstitch-tank"
   }
  ],
  "outfits": [
@@ -83703,6 +83760,207 @@
    ],
    "liked": true,
    "why": "Added by Kirsty."
+  },
+  {
+   "id": "o-choc-1",
+   "name": "Chocolate and cream",
+   "itemIds": [
+    "cream-rib-tank",
+    "chocolate-linen-wide-drawstring-pants"
+   ],
+   "occasions": [
+    "Everyday",
+    "Lunch out"
+   ],
+   "why": "Cream is brown's easiest partner and warmer than white, so it stays tonal. Tuck the tank. Gold jewellery, tan woven slides, raffia bag. From the chocolate brown colour guide."
+  },
+  {
+   "id": "o-choc-2",
+   "name": "White linen and chocolate",
+   "itemIds": [
+    "basic-white-linen-shirt",
+    "chocolate-linen-wide-drawstring-pants"
+   ],
+   "occasions": [
+    "Everyday",
+    "Lunch out"
+   ],
+   "why": "White gives the fresher, higher-contrast summer version. Front-tuck the shirt so the wide leg has a waist. Sleeves rolled. Black toe-loop slides. From the chocolate brown colour guide."
+  },
+  {
+   "id": "o-choc-3",
+   "name": "Pale blue and brown",
+   "itemIds": [
+    "pale-blue-cutwork-puff-shirt",
+    "chocolate-linen-wide-drawstring-pants"
+   ],
+   "occasions": [
+    "Lunch out"
+   ],
+   "why": "Cool pale blue against warm brown is a daytime contrast. Half tuck. Tan flats or slides, gold earrings. From the chocolate brown colour guide."
+  },
+  {
+   "id": "o-choc-4",
+   "name": "Blush and chocolate",
+   "itemIds": [
+    "sussan-blush-tie-neck-halter",
+    "chocolate-linen-wide-drawstring-pants"
+   ],
+   "occasions": [
+    "Lunch out",
+    "Dinner out"
+   ],
+   "why": "Blush softens the brown. The halter neck carries the detail, so skip the necklace; pearl or gold earrings only. Nude kitten mules. From the chocolate brown colour guide."
+  },
+  {
+   "id": "o-choc-5",
+   "name": "Olive and chocolate",
+   "itemIds": [
+    "decjuba-olive-rib-tank",
+    "chocolate-linen-wide-drawstring-pants"
+   ],
+   "occasions": [
+    "Everyday"
+   ],
+   "why": "Olive with brown is the relaxed tonal pairing. Rib against linen gives the texture change. Brown Birkenstocks. From the chocolate brown colour guide."
+  },
+  {
+   "id": "o-choc-6",
+   "name": "Black, repeated",
+   "itemIds": [
+    "zara-black-sleeveless-knit",
+    "chocolate-linen-wide-drawstring-pants"
+   ],
+   "occasions": [
+    "Dinner out"
+   ],
+   "why": "Brown and black work if the black appears twice, so wear black shoes and bag with it. Black puffy mules or toe-loop slides. From the chocolate brown colour guide."
+  },
+  {
+   "id": "o-choc-7",
+   "name": "Chocolate co-ord, skirt",
+   "itemIds": [
+    "chocolate-linen-topstitch-tank",
+    "chocolate-linen-topstitch-maxi-skirt"
+   ],
+   "occasions": [
+    "Lunch out",
+    "Dinner out",
+    "Holiday"
+   ],
+   "why": "The tank and skirt as a set. Keep everything else simple: one gold pendant, tan sandals, raffia bag. From the chocolate brown colour guide."
+  },
+  {
+   "id": "o-choc-8",
+   "name": "Chocolate co-ord, pants",
+   "itemIds": [
+    "chocolate-linen-topstitch-tank",
+    "chocolate-linen-wide-drawstring-pants"
+   ],
+   "occasions": [
+    "Everyday",
+    "Holiday",
+    "Travel"
+   ],
+   "why": "Tank and wide pants as a set, the easy travel version. Gold jewellery, brown Birkenstocks or tan slides. From the chocolate brown colour guide."
+  },
+  {
+   "id": "o-choc-9",
+   "name": "White tee, chocolate maxi",
+   "itemIds": [
+    "basic-white-fitted-tee",
+    "chocolate-linen-topstitch-maxi-skirt"
+   ],
+   "occasions": [
+    "Everyday"
+   ],
+   "why": "Fitted white tee tucked into the maxi. Fresh and plain; red ballet flats if you want a lift. From the chocolate brown colour guide."
+  },
+  {
+   "id": "o-choc-10",
+   "name": "Kelly green and chocolate",
+   "itemIds": [
+    "cos-green-knit-tank",
+    "chocolate-linen-topstitch-maxi-skirt"
+   ],
+   "occasions": [
+    "Dinner out"
+   ],
+   "why": "A strong green with brown reads polished for evening. Tuck it in. Gold earrings, black or tan sandals. From the chocolate brown colour guide."
+  },
+  {
+   "id": "o-choc-11",
+   "name": "Red and chocolate",
+   "itemIds": [
+    "red-sleeveless-knit",
+    "chocolate-linen-topstitch-maxi-skirt"
+   ],
+   "occasions": [
+    "Dinner out"
+   ],
+   "why": "Red and brown sit warm together rather than clashing. Keep accessories simple, gold only. From the chocolate brown colour guide."
+  },
+  {
+   "id": "o-choc-12",
+   "name": "Pink stripe pop",
+   "itemIds": [
+    "pink-white-stripe-tank",
+    "chocolate-linen-topstitch-maxi-skirt"
+   ],
+   "occasions": [
+    "Everyday"
+   ],
+   "why": "Bright pink with brown, so keep the rest neutral: tan slides and a raffia bag. From the chocolate brown colour guide."
+  },
+  {
+   "id": "o-choc-13",
+   "name": "Chocolate tank, cream shorts",
+   "itemIds": [
+    "chocolate-linen-topstitch-tank",
+    "white-denim-shorts"
+   ],
+   "occasions": [
+    "Everyday"
+   ],
+   "why": "Chocolate and cream on a hot day. The cropped tank sits right at the waist of the shorts. Tan woven slides. From the chocolate brown colour guide."
+  },
+  {
+   "id": "o-choc-14",
+   "name": "Chocolate tank, white linen pants",
+   "itemIds": [
+    "chocolate-linen-topstitch-tank",
+    "basic-white-wide-linen-pants"
+   ],
+   "occasions": [
+    "Everyday",
+    "Holiday"
+   ],
+   "why": "High contrast and cool for heat. Gold pendant, tan slides, straw bag. From the chocolate brown colour guide."
+  },
+  {
+   "id": "o-choc-15",
+   "name": "Chocolate tank, pink midi",
+   "itemIds": [
+    "chocolate-linen-topstitch-tank",
+    "pink-linen-a-line-midi-skirt"
+   ],
+   "occasions": [
+    "Lunch out"
+   ],
+   "why": "Brown tames the bubblegum pink. Tuck the tank. Gold or pearls; neutral sandals. From the chocolate brown colour guide."
+  },
+  {
+   "id": "o-choc-16",
+   "name": "Chocolate tank, cream wide jeans",
+   "itemIds": [
+    "chocolate-linen-topstitch-tank",
+    "cream-pleated-wide-jeans"
+   ],
+   "occasions": [
+    "Everyday",
+    "Lunch out"
+   ],
+   "why": "Tonal brown and cream for milder days. The short tank shapes the wide leg. Tan belt and flats. From the chocolate brown colour guide."
   }
  ],
  "inspo": [
